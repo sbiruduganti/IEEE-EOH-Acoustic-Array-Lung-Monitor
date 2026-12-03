@@ -18,13 +18,12 @@ class SharedAudioBackboneQAT(nn.Module):
     Strictly FINN-legal 8-bit (W8A8) quantized 2D CNN backbone:
       - Input QuantIdentity: 8-bit unsigned fixed-point [0, 1] matching RTL UINT8 [0..255]
       - Conv1, Conv2, Conv3: 8-bit signed weights & 8-bit unsigned ReLU activations
-      - Fixed kernel/stride QuantAvgPool2d(16, 16): avoids AdaptiveAvgPool2d GatherND/Where/Div graphs
+      - Fixed kernel/stride TruncAvgPool2d(16, 16): integer bit-shift pooling for FINN
     """
 
     def __init__(self, bit_width: int = 8):
         super().__init__()
 
-        # Explicit 8-bit unsigned input quantizer for FINN's first layer stream
         self.input_quant = qnn.QuantIdentity(
             act_quant=Uint8ActPerTensorFixedPoint,
             bit_width=bit_width,
@@ -79,7 +78,7 @@ class SharedAudioBackboneQAT(nn.Module):
         self.pool3 = nn.MaxPool2d(kernel_size=2, stride=2)
 
         # Fixed 16x16 integer pooling (16 / 16 = 1 cleanly, zero GatherND/Where nodes)
-        self.global_pool = qnn.QuantAvgPool2d(
+        self.global_pool = qnn.TruncAvgPool2d(
             kernel_size=16,
             stride=16,
             bit_width=bit_width,
@@ -106,7 +105,6 @@ class HierarchicalICBHIModelQAT(nn.Module):
         super().__init__()
         self.backbone = SharedAudioBackboneQAT(bit_width=bit_width)
 
-        # Shared 8-bit quantized projection: 64 -> 64
         self.fc_proj = qnn.QuantLinear(
             64, 64, bias=True,
             weight_quant=Int8WeightPerTensorFloat,
@@ -121,7 +119,6 @@ class HierarchicalICBHIModelQAT(nn.Module):
         )
         self.dropout = nn.Dropout(p=0.25)
 
-        # Three 2-class binary gate heads (8-bit weights & 8-bit output quantizers)
         self.gate1_head = qnn.QuantLinear(
             64, 2, bias=True,
             weight_quant=Int8WeightPerTensorFloat,
@@ -162,11 +159,6 @@ class HierarchicalICBHIModelQAT(nn.Module):
         return torch.cat([lp_healthy, lp_copd, lp_pneumonia, lp_urti], dim=-1)
 
     def forward_finn(self, spectrogram: torch.Tensor) -> torch.Tensor:
-        """
-        Pure FINN-exportable forward path:
-          Input:  (1, 1, 128, 128) UINT8-quantized spectrogram
-          Output: (1, 6) concatenated gate logits [g1_0, g1_1, g2_0, g2_1, g3_0, g3_1]
-        """
         feat = self.backbone(spectrogram)
         shared = self.dropout(self.fc_act(self.fc_proj(feat)))
         g1 = self.gate1_head(shared)
@@ -211,10 +203,6 @@ class HierarchicalICBHIModelQAT(nn.Module):
 def load_fp32_weights_into_qat(
     qat_model: HierarchicalICBHIModelQAT, fp32_state_dict: Dict[str, torch.Tensor]
 ) -> Tuple[int, int]:
-    """
-    Warm-starts the 8-bit Brevitas QAT model from converged FP32 audio-only weights,
-    mapping `fusion.0.*` -> `fc_proj.*` and copying all conv/bn/head parameters.
-    """
     mapped_sd = {}
     for k, v in fp32_state_dict.items():
         if k.startswith("fusion.0."):
