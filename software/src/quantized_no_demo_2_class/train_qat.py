@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
 
 from dataset import ICBHIDataset
+from model import HierarchicalICBHIModel
 from model_qat import (
     HierarchicalICBHIModelQAT,
     load_fp32_weights_into_qat,
@@ -42,6 +43,55 @@ def calibrate_quant_ranges(
                 break
             spec = batch["spectrogram"].to(device)
             _ = model(spec)
+
+
+def get_or_train_fp32_warmstart(
+    fold_k: int,
+    fp32_checkpoint_dir: str,
+    train_loader: DataLoader,
+    val_loader: DataLoader,
+    num_train_samples: int,
+    device: torch.device,
+    seed: int,
+    fp32_epochs: int = 25,
+) -> str:
+    """
+    Loads existing FP32 audio-only fold weights if present; otherwise trains a fast
+    FP32 model on this exact fold split so QAT warm-starts from converged features.
+    """
+    os.makedirs(fp32_checkpoint_dir, exist_ok=True)
+    fp32_fold_ckpt = os.path.join(fp32_checkpoint_dir, f"best_fp32_audio_only_fold{fold_k}.pth")
+    if os.path.exists(fp32_fold_ckpt):
+        return fp32_fold_ckpt
+
+    print(f"  [Warm-Start] Training {fp32_epochs}-epoch FP32 teacher on Fold {fold_k} first...")
+    torch.manual_seed(seed + fold_k)
+    fp32_model = HierarchicalICBHIModel().to(device)
+    optimizer = torch.optim.AdamW(fp32_model.parameters(), lr=1e-3, weight_decay=1e-3)
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=fp32_epochs, eta_min=1e-5)
+
+    best_score = -1.0
+    for ep in range(1, fp32_epochs + 1):
+        fp32_model.train()
+        for batch in train_loader:
+            spec = augment_spectrogram(batch["spectrogram"].to(device))
+            labels = batch["label"].to(device)
+            optimizer.zero_grad()
+            loss = compute_hierarchical_loss(fp32_model(spec), labels)
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(fp32_model.parameters(), max_norm=1.0)
+            optimizer.step()
+        scheduler.step()
+
+        val_lps, val_y, _ = predict_subset(fp32_model, val_loader, device)
+        val_rep = compute_detailed_metrics(np.exp(val_lps), val_y)
+        score = val_rep["macro_recall_pct"] + 0.01 * val_rep["overall_accuracy_pct"]
+        if score >= best_score:
+            best_score = score
+            torch.save(fp32_model.state_dict(), fp32_fold_ckpt)
+
+    print(f"  [Warm-Start] Saved FP32 Fold {fold_k} checkpoint (Best Val Score: {best_score:.2f}).")
+    return fp32_fold_ckpt
 
 
 def train_qat_audio_only(
@@ -113,21 +163,29 @@ def train_qat_audio_only(
         val_loader = DataLoader(Subset(dataset, val_idx), batch_size=batch_size, shuffle=False)
         test_loader = DataLoader(Subset(dataset, test_idx), batch_size=batch_size, shuffle=False)
 
+        fp32_fold_ckpt = get_or_train_fp32_warmstart(
+            fold_k=fold_k,
+            fp32_checkpoint_dir=fp32_checkpoint_dir,
+            train_loader=train_loader,
+            val_loader=val_loader,
+            num_train_samples=len(train_idx),
+            device=device,
+            seed=seed,
+            fp32_epochs=25,
+        )
+
         torch.manual_seed(seed + fold_k)
         model = HierarchicalICBHIModelQAT(bit_width=bit_width).to(device)
+        fp32_sd = torch.load(fp32_fold_ckpt, map_location=device, weights_only=True)
+        n_loaded, _ = load_fp32_weights_into_qat(model, fp32_sd)
+        model.to(device)
 
-        fp32_fold_ckpt = os.path.join(fp32_checkpoint_dir, f"best_fp32_audio_only_fold{fold_k}.pth")
-        if os.path.exists(fp32_fold_ckpt):
-            fp32_sd = torch.load(fp32_fold_ckpt, map_location=device, weights_only=True)
-            n_loaded, _ = load_fp32_weights_into_qat(model, fp32_sd)
-            if fold_k == 0:
-                total_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
-                print(
-                    f"[Model] W{bit_width}A{bit_width} Quantized 3-Gate CNN | Trainable Params: {total_params:,} | "
-                    f"Warm-started {n_loaded} tensors from FP32 fold checkpoints"
-                )
-        else:
-            print(f"[Warning] {fp32_fold_ckpt} not found; training QAT from random init.")
+        if fold_k == 0:
+            total_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
+            print(
+                f"[Model] W{bit_width}A{bit_width} Quantized 3-Gate CNN | Trainable Params: {total_params:,} | "
+                f"Warm-started {n_loaded} tensors from FP32 fold checkpoints"
+            )
 
         calibrate_quant_ranges(model, train_loader, device, num_batches=16)
 
@@ -180,7 +238,11 @@ def train_qat_audio_only(
                     f"{val_rep['per_class']['URTI']['recall_se_pct']:.0f}%"
                 )
 
-        model.load_state_dict(torch.load(fold_ckpt, map_location=device, weights_only=True))
+        # Reload best QAT checkpoint and explicitly ensure all Brevitas quant buffers are on `device`
+        state_dict = torch.load(fold_ckpt, map_location=device, weights_only=True)
+        model.load_state_dict(state_dict, strict=False)
+        model = model.to(device)
+
         val_lps, val_y, _ = predict_subset(model, val_loader, device)
         offsets = tune_class_offsets(val_lps, val_y)
 
@@ -224,8 +286,11 @@ def train_qat_audio_only(
         f"QAT W{bit_width}A{bit_width} OUT-OF-FOLD TEST SET ({n_folds} FOLDS, PATIENT-LEVEL)", patient_report
     )
 
-    best_model = HierarchicalICBHIModelQAT(bit_width=bit_width).to(device)
-    best_model.load_state_dict(torch.load(best_global_ckpt, map_location=device, weights_only=True))
+    # Export on CPU cleanly so QONNX export has zero CUDA/CPU device mismatch
+    best_model = HierarchicalICBHIModelQAT(bit_width=bit_width).cpu()
+    best_sd = torch.load(best_global_ckpt, map_location="cpu", weights_only=True)
+    best_model.load_state_dict(best_sd, strict=False)
+    best_model = best_model.cpu()
     export_finn_qonnx(best_model, export_path=best_qonnx_path, input_shape=(1, 1, 128, 128))
     print(f"\n[FINN Export] Exported complete W{bit_width}A{bit_width} quantized graph to {best_qonnx_path}")
 
