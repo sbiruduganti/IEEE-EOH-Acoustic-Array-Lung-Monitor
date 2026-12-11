@@ -4,6 +4,13 @@
 	(generator_version "10.0")
 	(uuid "40277088-adc3-4c6b-a44c-cd28021c4de6")
 	(paper "A4")
+	(title_block
+		(title "Lung Monitor 8-Channel ADC Board")
+		(date "2026-12-09")
+		(rev "A")
+		(company "IEEE @ UIUC")
+		(comment 1 "Designed by Tommy S. Liu, Vimal Selvam")
+	)
 	(lib_symbols
 		(symbol "74xGxx:74LVC2G34"
 			(exclude_from_sim no)
@@ -2335,7 +2342,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:R"
+		(symbol "Device:R_US"
 			(pin_numbers
 				(hide yes)
 			)
@@ -2348,7 +2355,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "R"
-				(at 2.032 0 90)
+				(at 2.54 0 90)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -2357,8 +2364,8 @@
 					)
 				)
 			)
-			(property "Value" "R"
-				(at 0 0 90)
+			(property "Value" "R_US"
+				(at -2.54 0 90)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -2368,7 +2375,7 @@
 				)
 			)
 			(property "Footprint" ""
-				(at -1.778 0 90)
+				(at 1.016 -0.254 90)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -2389,7 +2396,7 @@
 					)
 				)
 			)
-			(property "Description" "Resistor"
+			(property "Description" "Resistor, US symbol"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2422,12 +2429,61 @@
 					)
 				)
 			)
-			(symbol "R_0_1"
-				(rectangle
-					(start -1.016 -2.54)
-					(end 1.016 2.54)
+			(symbol "R_US_0_1"
+				(polyline
+					(pts
+						(xy 0 2.286) (xy 0 2.54)
+					)
 					(stroke
-						(width 0.254)
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.286) (xy 1.016 1.905) (xy 0 1.524) (xy -1.016 1.143) (xy 0 0.762)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0.762) (xy 1.016 0.381) (xy 0 0) (xy -1.016 -0.381) (xy 0 -0.762)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -0.762) (xy 1.016 -1.143) (xy 0 -1.524) (xy -1.016 -1.905) (xy 0 -2.286)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -2.286) (xy 0 -2.54)
+					)
+					(stroke
+						(width 0)
 						(type default)
 					)
 					(fill
@@ -2435,7 +2491,7 @@
 					)
 				)
 			)
-			(symbol "R_1_1"
+			(symbol "R_US_1_1"
 				(pin passive line
 					(at 0 3.81 270)
 					(length 1.27)
@@ -2475,7 +2531,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:R_Small"
+		(symbol "Device:R_Small_US"
 			(pin_numbers
 				(hide yes)
 			)
@@ -2489,23 +2545,25 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "R"
-				(at 0 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.016 1.016)
-					)
-				)
-			)
-			(property "Value" "R_Small"
-				(at 1.778 0 90)
+				(at 0.762 0.508 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
+				)
+			)
+			(property "Value" "R_Small_US"
+				(at 0.762 -1.016 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
 				)
 			)
 			(property "Footprint" ""
@@ -2530,7 +2588,7 @@
 					)
 				)
 			)
-			(property "Description" "Resistor, small symbol"
+			(property "Description" "Resistor, small US symbol"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2541,7 +2599,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "R resistor"
+			(property "ki_keywords" "r resistor"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2563,23 +2621,34 @@
 					)
 				)
 			)
-			(symbol "R_Small_0_1"
-				(rectangle
-					(start -0.762 1.778)
-					(end 0.762 -1.778)
+			(symbol "R_Small_US_1_1"
+				(polyline
+					(pts
+						(xy 0 1.524) (xy 1.016 1.143) (xy 0 0.762) (xy -1.016 0.381) (xy 0 0)
+					)
 					(stroke
-						(width 0.2032)
+						(width 0)
 						(type default)
 					)
 					(fill
 						(type none)
 					)
 				)
-			)
-			(symbol "R_Small_1_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 1.016 -0.381) (xy 0 -0.762) (xy -1.016 -1.143) (xy 0 -1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
 				(pin passive line
 					(at 0 2.54 270)
-					(length 0.762)
+					(length 1.016)
 					(name ""
 						(effects
 							(font
@@ -2597,7 +2666,7 @@
 				)
 				(pin passive line
 					(at 0 -2.54 90)
-					(length 0.762)
+					(length 1.016)
 					(name ""
 						(effects
 							(font
@@ -4081,7 +4150,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
+		(lib_id "Device:R_US")
 		(at 91.44 34.29 180)
 		(unit 1)
 		(body_style 1)
@@ -4092,7 +4161,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1b2d0830-2279-4362-b163-a2a69e718287")
-		(property "Reference" "R52"
+		(property "Reference" "R60"
 			(at 93.98 33.0199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4136,8 +4205,30 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, US symbol"
 			(at 91.44 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-072K2L"
+			(at 93.218 34.29 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 93.218 34.29 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4156,7 +4247,7 @@
 		(instances
 			(project "IEEE Project"
 				(path "/a83ad952-772e-44e1-9d90-6ca849c143af/446b273c-e116-4f54-a263-5c8cb0806f04"
-					(reference "R52")
+					(reference "R60")
 					(unit 1)
 				)
 			)
@@ -4174,7 +4265,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1b2f62da-10e2-45be-ad32-c754c362aa13")
-		(property "Reference" "J11"
+		(property "Reference" "J12"
 			(at 114.3 67.3099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4185,7 +4276,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Conn_01x20"
+		(property "Value" "MMS-120-01-L-SV"
 			(at 114.3 69.8499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4219,6 +4310,28 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x20, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 111.76 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MMS-120-01-L-SV"
+			(at 111.76 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samtec"
 			(at 111.76 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -4292,7 +4405,7 @@
 		(instances
 			(project "IEEE Project"
 				(path "/a83ad952-772e-44e1-9d90-6ca849c143af/446b273c-e116-4f54-a263-5c8cb0806f04"
-					(reference "J11")
+					(reference "J12")
 					(unit 1)
 				)
 			)
@@ -4310,7 +4423,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4009cbc1-38b9-4205-8216-154d61113a24")
-		(property "Reference" "U13"
+		(property "Reference" "U14"
 			(at 68.58 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4363,6 +4476,28 @@
 				)
 			)
 		)
+		(property "MPN" "SN74LVC2G34DBVR"
+			(at 69.85 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 69.85 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "82e9358e-86d2-49a5-9abe-a7f06bfaa817")
 		)
@@ -4384,14 +4519,14 @@
 		(instances
 			(project "IEEE Project"
 				(path "/a83ad952-772e-44e1-9d90-6ca849c143af/446b273c-e116-4f54-a263-5c8cb0806f04"
-					(reference "U13")
+					(reference "U14")
 					(unit 2)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small")
+		(lib_id "Device:R_Small_US")
 		(at 57.15 54.61 90)
 		(unit 1)
 		(body_style 1)
@@ -4401,8 +4536,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "42f96a50-d921-47f8-88f0-f7b96eb85840")
-		(property "Reference" "R55"
-			(at 57.15 54.61 90)
+		(property "Reference" "R54"
+			(at 55.245 57.15 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4412,7 +4547,7 @@
 			)
 		)
 		(property "Value" "100"
-			(at 57.15 52.832 90)
+			(at 59.055 57.15 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4443,7 +4578,29 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small symbol"
+		(property "Description" "Resistor, small US symbol"
+			(at 57.15 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-07100RL"
+			(at 57.15 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 57.15 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -4463,14 +4620,14 @@
 		(instances
 			(project "IEEE Project"
 				(path "/a83ad952-772e-44e1-9d90-6ca849c143af/446b273c-e116-4f54-a263-5c8cb0806f04"
-					(reference "R55")
+					(reference "R54")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small")
+		(lib_id "Device:R_Small_US")
 		(at 52.07 113.03 0)
 		(unit 1)
 		(body_style 1)
@@ -4480,7 +4637,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4fea3de3-e236-4e5c-a562-53026245a612")
-		(property "Reference" "R58"
+		(property "Reference" "R50"
 			(at 53.594 112.268 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4524,7 +4681,29 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small symbol"
+		(property "Description" "Resistor, small US symbol"
+			(at 52.07 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-07100KL"
+			(at 52.07 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 52.07 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -4544,14 +4723,14 @@
 		(instances
 			(project "IEEE Project"
 				(path "/a83ad952-772e-44e1-9d90-6ca849c143af/446b273c-e116-4f54-a263-5c8cb0806f04"
-					(reference "R58")
+					(reference "R50")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small")
+		(lib_id "Device:R_Small_US")
 		(at 80.01 74.93 90)
 		(unit 1)
 		(body_style 1)
@@ -4562,7 +4741,7 @@
 		(dnp no)
 		(uuid "52b0b462-bfcd-4564-9351-2e2a79520ced")
 		(property "Reference" "R56"
-			(at 80.01 74.93 90)
+			(at 78.105 77.47 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4572,7 +4751,7 @@
 			)
 		)
 		(property "Value" "100"
-			(at 80.01 73.152 90)
+			(at 81.915 77.47 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4603,7 +4782,29 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small symbol"
+		(property "Description" "Resistor, small US symbol"
+			(at 80.01 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-07100RL"
+			(at 80.01 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 80.01 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -4640,7 +4841,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "542fba01-4d52-4006-8acb-76d869ed637f")
-		(property "Reference" "J10"
+		(property "Reference" "J11"
 			(at 68.072 37.084 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4650,7 +4851,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_02x20_Odd_Even"
+		(property "Value" "MMS-120-01-L-DV"
 			(at 67.056 39.624 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4683,6 +4884,28 @@
 			)
 		)
 		(property "Description" "Generic connector, double row, 02x20, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 67.31 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MMS-120-01-L-DV"
+			(at 67.31 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samtec"
 			(at 67.31 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -4816,7 +5039,7 @@
 		(instances
 			(project "IEEE Project"
 				(path "/a83ad952-772e-44e1-9d90-6ca849c143af/446b273c-e116-4f54-a263-5c8cb0806f04"
-					(reference "J10")
+					(reference "J11")
 					(unit 1)
 				)
 			)
@@ -4833,7 +5056,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "74cd8cd1-0ac2-4df4-94ce-8183ac3ba0b7")
-		(property "Reference" "U13"
+		(property "Reference" "U14"
 			(at 135.89 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4888,6 +5111,28 @@
 				)
 			)
 		)
+		(property "MPN" "SN74LVC2G34DBVR"
+			(at 129.54 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 129.54 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "3"
 			(uuid "d0b21816-3235-4bb9-a301-38837825eb3d")
 		)
@@ -4909,7 +5154,7 @@
 		(instances
 			(project "IEEE Project"
 				(path "/a83ad952-772e-44e1-9d90-6ca849c143af/446b273c-e116-4f54-a263-5c8cb0806f04"
-					(reference "U13")
+					(reference "U14")
 					(unit 3)
 				)
 			)
@@ -4927,7 +5172,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "79f3fd48-c66c-422f-a372-3cc60846af46")
-		(property "Reference" "#PWR024"
+		(property "Reference" "#PWR099"
 			(at 52.07 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -4987,14 +5232,14 @@
 		(instances
 			(project "IEEE Project"
 				(path "/a83ad952-772e-44e1-9d90-6ca849c143af/446b273c-e116-4f54-a263-5c8cb0806f04"
-					(reference "#PWR024")
+					(reference "#PWR099")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small")
+		(lib_id "Device:R_Small_US")
 		(at 87.63 110.49 90)
 		(unit 1)
 		(body_style 1)
@@ -5004,8 +5249,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8446f33a-9e36-4510-adbc-0d56fd2d94ad")
-		(property "Reference" "R1"
-			(at 87.63 110.49 90)
+		(property "Reference" "R58"
+			(at 85.725 113.03 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5015,7 +5260,7 @@
 			)
 		)
 		(property "Value" "33"
-			(at 87.63 108.712 90)
+			(at 89.535 113.03 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5046,7 +5291,29 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small symbol"
+		(property "Description" "Resistor, small US symbol"
+			(at 87.63 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-0733RL"
+			(at 87.63 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 87.63 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -5066,14 +5333,14 @@
 		(instances
 			(project "IEEE Project"
 				(path "/a83ad952-772e-44e1-9d90-6ca849c143af/446b273c-e116-4f54-a263-5c8cb0806f04"
-					(reference "R1")
+					(reference "R58")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small")
+		(lib_id "Device:R_Small_US")
 		(at 57.15 44.45 90)
 		(unit 1)
 		(body_style 1)
@@ -5083,8 +5350,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8b36633d-fe97-470a-b0b1-fb93d6468f96")
-		(property "Reference" "R53"
-			(at 57.15 44.45 90)
+		(property "Reference" "R52"
+			(at 55.245 46.99 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5094,7 +5361,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 57.15 42.672 90)
+			(at 59.055 46.99 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5125,7 +5392,29 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small symbol"
+		(property "Description" "Resistor, small US symbol"
+			(at 57.15 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-071KL"
+			(at 57.15 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 57.15 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -5145,14 +5434,14 @@
 		(instances
 			(project "IEEE Project"
 				(path "/a83ad952-772e-44e1-9d90-6ca849c143af/446b273c-e116-4f54-a263-5c8cb0806f04"
-					(reference "R53")
+					(reference "R52")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small")
+		(lib_id "Device:R_Small_US")
 		(at 57.15 49.53 90)
 		(unit 1)
 		(body_style 1)
@@ -5162,8 +5451,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9f2cf3d5-0c13-4489-8a62-ed9dc376d1e6")
-		(property "Reference" "R54"
-			(at 57.15 49.53 90)
+		(property "Reference" "R53"
+			(at 55.245 52.07 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5173,7 +5462,7 @@
 			)
 		)
 		(property "Value" "100"
-			(at 57.15 47.752 90)
+			(at 59.055 52.07 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5204,7 +5493,29 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small symbol"
+		(property "Description" "Resistor, small US symbol"
+			(at 57.15 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-07100RL"
+			(at 57.15 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 57.15 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -5224,14 +5535,14 @@
 		(instances
 			(project "IEEE Project"
 				(path "/a83ad952-772e-44e1-9d90-6ca849c143af/446b273c-e116-4f54-a263-5c8cb0806f04"
-					(reference "R54")
+					(reference "R53")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
+		(lib_id "Device:R_US")
 		(at 78.74 34.29 180)
 		(unit 1)
 		(body_style 1)
@@ -5242,7 +5553,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a8bf6b4d-cd96-43d4-8e28-831ae2efc1bc")
-		(property "Reference" "R51"
+		(property "Reference" "R55"
 			(at 81.28 33.0199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5286,8 +5597,30 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "Resistor, US symbol"
 			(at 78.74 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-072K2L"
+			(at 80.518 34.29 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 80.518 34.29 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5306,7 +5639,7 @@
 		(instances
 			(project "IEEE Project"
 				(path "/a83ad952-772e-44e1-9d90-6ca849c143af/446b273c-e116-4f54-a263-5c8cb0806f04"
-					(reference "R51")
+					(reference "R55")
 					(unit 1)
 				)
 			)
@@ -5324,7 +5657,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b06008fe-4cac-460f-b0ab-6f5c5c0ecaca")
-		(property "Reference" "U13"
+		(property "Reference" "U14"
 			(at 68.58 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5377,6 +5710,28 @@
 				)
 			)
 		)
+		(property "MPN" "SN74LVC2G34DBVR"
+			(at 69.85 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 69.85 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "3"
 			(uuid "d9312be1-5635-4544-ad57-ea1ebcdfe5a5")
 		)
@@ -5398,14 +5753,14 @@
 		(instances
 			(project "IEEE Project"
 				(path "/a83ad952-772e-44e1-9d90-6ca849c143af/446b273c-e116-4f54-a263-5c8cb0806f04"
-					(reference "U13")
+					(reference "U14")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small")
+		(lib_id "Device:R_Small_US")
 		(at 87.63 130.81 90)
 		(unit 1)
 		(body_style 1)
@@ -5415,8 +5770,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "bf7b9443-0cc6-4ffc-b070-7c95f98d4d02")
-		(property "Reference" "R2"
-			(at 87.63 130.81 90)
+		(property "Reference" "R59"
+			(at 85.725 133.35 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5426,7 +5781,7 @@
 			)
 		)
 		(property "Value" "33"
-			(at 87.63 129.032 90)
+			(at 89.535 133.35 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5457,7 +5812,29 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small symbol"
+		(property "Description" "Resistor, small US symbol"
+			(at 87.63 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-0733RL"
+			(at 87.63 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 87.63 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -5477,7 +5854,7 @@
 		(instances
 			(project "IEEE Project"
 				(path "/a83ad952-772e-44e1-9d90-6ca849c143af/446b273c-e116-4f54-a263-5c8cb0806f04"
-					(reference "R2")
+					(reference "R59")
 					(unit 1)
 				)
 			)
@@ -5495,7 +5872,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d4b89454-7ca8-4a42-a679-37335dc78719")
-		(property "Reference" "#PWR027"
+		(property "Reference" "#PWR0103"
 			(at 129.54 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -5555,7 +5932,7 @@
 		(instances
 			(project "IEEE Project"
 				(path "/a83ad952-772e-44e1-9d90-6ca849c143af/446b273c-e116-4f54-a263-5c8cb0806f04"
-					(reference "#PWR027")
+					(reference "#PWR0103")
 					(unit 1)
 				)
 			)
@@ -5573,7 +5950,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d6c154f5-71d1-4c31-b88a-b8fb331c2e37")
-		(property "Reference" "#PWR012"
+		(property "Reference" "#PWR0101"
 			(at 100.33 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -5633,7 +6010,7 @@
 		(instances
 			(project "IEEE Project"
 				(path "/a83ad952-772e-44e1-9d90-6ca849c143af/446b273c-e116-4f54-a263-5c8cb0806f04"
-					(reference "#PWR012")
+					(reference "#PWR0101")
 					(unit 1)
 				)
 			)
@@ -5651,7 +6028,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "db30f2c6-0652-4caf-8033-83dd1260811a")
-		(property "Reference" "#PWR026"
+		(property "Reference" "#PWR0102"
 			(at 119.38 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -5711,7 +6088,7 @@
 		(instances
 			(project "IEEE Project"
 				(path "/a83ad952-772e-44e1-9d90-6ca849c143af/446b273c-e116-4f54-a263-5c8cb0806f04"
-					(reference "#PWR026")
+					(reference "#PWR0102")
 					(unit 1)
 				)
 			)
@@ -5729,7 +6106,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "dc9053b7-5e32-4c33-ad47-9d34b894f6b4")
-		(property "Reference" "#PWR025"
+		(property "Reference" "#PWR0100"
 			(at 52.07 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -5789,7 +6166,7 @@
 		(instances
 			(project "IEEE Project"
 				(path "/a83ad952-772e-44e1-9d90-6ca849c143af/446b273c-e116-4f54-a263-5c8cb0806f04"
-					(reference "#PWR025")
+					(reference "#PWR0100")
 					(unit 1)
 				)
 			)
@@ -5806,8 +6183,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e5c50f3f-5a61-4b76-aa08-8588ff3e6d6e")
-		(property "Reference" "C67"
-			(at 119.634 108.712 0)
+		(property "Reference" "C95"
+			(at 121.92 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5817,8 +6194,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0.1uF"
-			(at 119.634 112.522 0)
+		(property "Value" "100nF"
+			(at 121.92 111.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5861,6 +6238,28 @@
 				)
 			)
 		)
+		(property "MPN" "CC0805KRX7R9BB104"
+			(at 119.38 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 119.38 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a6541066-d4ab-4c36-bdb9-b0d1a4234664")
 		)
@@ -5870,14 +6269,14 @@
 		(instances
 			(project "IEEE Project"
 				(path "/a83ad952-772e-44e1-9d90-6ca849c143af/446b273c-e116-4f54-a263-5c8cb0806f04"
-					(reference "C67")
+					(reference "C95")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small")
+		(lib_id "Device:R_Small_US")
 		(at 52.07 133.35 0)
 		(unit 1)
 		(body_style 1)
@@ -5887,7 +6286,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e82c644d-440b-4207-a4b9-5e95c14a2a99")
-		(property "Reference" "R59"
+		(property "Reference" "R51"
 			(at 53.594 132.588 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5931,7 +6330,29 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small symbol"
+		(property "Description" "Resistor, small US symbol"
+			(at 52.07 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-07100KL"
+			(at 52.07 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 52.07 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -5951,14 +6372,14 @@
 		(instances
 			(project "IEEE Project"
 				(path "/a83ad952-772e-44e1-9d90-6ca849c143af/446b273c-e116-4f54-a263-5c8cb0806f04"
-					(reference "R59")
+					(reference "R51")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Small")
+		(lib_id "Device:R_Small_US")
 		(at 80.01 80.01 90)
 		(unit 1)
 		(body_style 1)
@@ -5969,7 +6390,7 @@
 		(dnp no)
 		(uuid "eaecfa56-d259-4260-9896-45d0acbd6f95")
 		(property "Reference" "R57"
-			(at 80.01 80.01 90)
+			(at 78.105 82.55 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5979,7 +6400,7 @@
 			)
 		)
 		(property "Value" "100"
-			(at 80.01 78.232 90)
+			(at 81.915 82.55 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6010,7 +6431,29 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small symbol"
+		(property "Description" "Resistor, small US symbol"
+			(at 80.01 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-07100RL"
+			(at 80.01 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 80.01 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -6035,5 +6478,38 @@
 				)
 			)
 		)
+	)
+	(text "FPGA connector to BRK8305 MC6 and MC9"
+		(exclude_from_sim no)
+		(at 25.4 21.59 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify left bottom)
+		)
+		(uuid "7077552a-3cb3-46a9-8d4b-9ae1d791a6d2")
+	)
+	(text "BCLK and FSYNC buffer"
+		(exclude_from_sim no)
+		(at 25.4 97.79 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify left bottom)
+		)
+		(uuid "560f7242-ad8f-4861-8d2d-493777cac42f")
+	)
+	(text "Buffer supply"
+		(exclude_from_sim no)
+		(at 106.68 100.33 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify left bottom)
+		)
+		(uuid "8a5110c0-394e-414e-a283-80582e6d853c")
 	)
 )

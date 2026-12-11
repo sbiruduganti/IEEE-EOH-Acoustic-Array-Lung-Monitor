@@ -9,7 +9,7 @@
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U"
-			(at 0 20.32 0)
+			(at 0 22.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19,7 +19,7 @@
 			)
 		)
 		(property "Value" "TLV320ADC5140IRTWR"
-			(at 0 -20.32 0)
+			(at 0 -22.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -118,8 +118,8 @@
 		)
 		(symbol "TLV320ADC5140IRTWR_0_1"
 			(rectangle
-				(start -12.7 17.78)
-				(end 12.7 -17.78)
+				(start -12.7 20.32)
+				(end 12.7 -20.32)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -131,7 +131,7 @@
 		)
 		(symbol "TLV320ADC5140IRTWR_1_1"
 			(pin power_in line
-				(at -17.78 15.24 0)
+				(at -17.78 17.78 0)
 				(length 5.08)
 				(name "AVDD"
 					(effects
@@ -149,7 +149,7 @@
 				)
 			)
 			(pin power_out line
-				(at -17.78 12.7 0)
+				(at -17.78 15.24 0)
 				(length 5.08)
 				(name "AREG"
 					(effects
@@ -167,7 +167,7 @@
 				)
 			)
 			(pin power_out line
-				(at -17.78 10.16 0)
+				(at -17.78 12.7 0)
 				(length 5.08)
 				(name "VREF"
 					(effects
@@ -184,26 +184,8 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at -17.78 7.62 0)
-				(length 5.08)
-				(name "AVSS"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "4"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
 			(pin output line
-				(at -17.78 5.08 0)
+				(at -17.78 10.16 0)
 				(length 5.08)
 				(name "MICBIAS"
 					(effects
@@ -221,7 +203,7 @@
 				)
 			)
 			(pin input line
-				(at -17.78 2.54 0)
+				(at -17.78 5.08 0)
 				(length 5.08)
 				(name "IN1P_GPI1"
 					(effects
@@ -239,7 +221,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at -17.78 0 0)
+				(at -17.78 2.54 0)
 				(length 5.08)
 				(name "IN1M_GPO1"
 					(effects
@@ -257,7 +239,7 @@
 				)
 			)
 			(pin input line
-				(at -17.78 -2.54 0)
+				(at -17.78 0 0)
 				(length 5.08)
 				(name "IN2P_GPI2"
 					(effects
@@ -275,7 +257,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at -17.78 -5.08 0)
+				(at -17.78 -2.54 0)
 				(length 5.08)
 				(name "IN2M_GPO2"
 					(effects
@@ -293,7 +275,7 @@
 				)
 			)
 			(pin input line
-				(at -17.78 -7.62 0)
+				(at -17.78 -5.08 0)
 				(length 5.08)
 				(name "IN3P_GPI3"
 					(effects
@@ -311,7 +293,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at -17.78 -10.16 0)
+				(at -17.78 -7.62 0)
 				(length 5.08)
 				(name "IN3M_GPO3"
 					(effects
@@ -329,7 +311,7 @@
 				)
 			)
 			(pin input line
-				(at -17.78 -12.7 0)
+				(at -17.78 -10.16 0)
 				(length 5.08)
 				(name "IN4P_GPI4"
 					(effects
@@ -347,7 +329,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at -17.78 -15.24 0)
+				(at -17.78 -12.7 0)
 				(length 5.08)
 				(name "IN4M_GPO4"
 					(effects
@@ -364,89 +346,17 @@
 					)
 				)
 			)
-			(pin input line
-				(at 17.78 -15.24 180)
+			(pin power_in line
+				(at -17.78 -17.78 0)
 				(length 5.08)
-				(name "SHDNZ"
+				(name "AVSS"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "14"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at 17.78 -12.7 180)
-				(length 5.08)
-				(name "ADDR1_MISO"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "15"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at 17.78 -10.16 180)
-				(length 5.08)
-				(name "ADDR0_SCLK"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "16"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at 17.78 -7.62 180)
-				(length 5.08)
-				(name "SCL_MOSI"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "17"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at 17.78 -5.08 180)
-				(length 5.08)
-				(name "SDA_SSZ"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "18"
+				(number "4"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -455,7 +365,7 @@
 				)
 			)
 			(pin power_in line
-				(at 17.78 -2.54 180)
+				(at 17.78 17.78 180)
 				(length 5.08)
 				(name "IOVDD"
 					(effects
@@ -472,17 +382,53 @@
 					)
 				)
 			)
-			(pin bidirectional line
-				(at 17.78 0 180)
+			(pin power_out line
+				(at 17.78 15.24 180)
 				(length 5.08)
-				(name "GPIO1"
+				(name "DREG"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "20"
+				(number "24"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at 17.78 10.16 180)
+				(length 5.08)
+				(name "FSYNC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "23"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at 17.78 7.62 180)
+				(length 5.08)
+				(name "BCLK"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "22"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -491,7 +437,7 @@
 				)
 			)
 			(pin output line
-				(at 17.78 2.54 180)
+				(at 17.78 5.08 180)
 				(length 5.08)
 				(name "SDOUT"
 					(effects
@@ -509,16 +455,16 @@
 				)
 			)
 			(pin bidirectional line
-				(at 17.78 5.08 180)
+				(at 17.78 2.54 180)
 				(length 5.08)
-				(name "BCLK"
+				(name "GPIO1"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "22"
+				(number "20"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -527,16 +473,16 @@
 				)
 			)
 			(pin bidirectional line
-				(at 17.78 7.62 180)
+				(at 17.78 -2.54 180)
 				(length 5.08)
-				(name "FSYNC"
+				(name "SDA_SSZ"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "23"
+				(number "18"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -544,17 +490,71 @@
 					)
 				)
 			)
-			(pin power_out line
-				(at 17.78 10.16 180)
+			(pin input line
+				(at 17.78 -5.08 180)
 				(length 5.08)
-				(name "DREG"
+				(name "SCL_MOSI"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "24"
+				(number "17"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at 17.78 -7.62 180)
+				(length 5.08)
+				(name "SHDNZ"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "14"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at 17.78 -12.7 180)
+				(length 5.08)
+				(name "ADDR0_SCLK"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "16"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at 17.78 -15.24 180)
+				(length 5.08)
+				(name "ADDR1_MISO"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "15"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -563,7 +563,7 @@
 				)
 			)
 			(pin passive line
-				(at 17.78 12.7 180)
+				(at 17.78 -17.78 180)
 				(length 5.08)
 				(name "EP"
 					(effects
